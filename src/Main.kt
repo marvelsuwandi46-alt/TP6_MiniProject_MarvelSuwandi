@@ -1,8 +1,63 @@
+import java.io.File
+
 fun main() {
-    val namaProyek = "Mini Project Mobile"
-    val versi = "1.0"
-    println("Proyek: $namaProyek - Versi $versi")
-    println("=== Menu Utama ===")
-    println("1. Lihat Info Proyek")
-    println("2. Keluar")
+    val file = File("agenda_tugas_tp6.txt")
+    val daftar = Penyimpanan.muat(file)
+    val service = TugasService(daftar)
+    var pilihan: Int
+
+    do {
+        println("\n=== AGENDA TUGAS ===")
+        println("1. Tambah tugas")
+        println("2. Tampilkan tugas")
+        println("3. Cari tugas")
+        println("4. Ubah status")
+        println("5. Hapus tugas")
+        println("6. Simpan data")
+        println("0. Keluar")
+        print("Pilihan: ")
+        pilihan = readln().trim().toIntOrNull() ?: -1
+
+        when (pilihan) {
+            1 -> {
+                print("ID tugas: ")
+                val id = readln()
+                print("Judul tugas: ")
+                val judul = readln()
+                println(
+                    if (service.tambah(id, judul)) "Tugas ditambahkan"
+                    else "Data tidak valid atau ID duplikat"
+                )
+            }
+            2 -> service.tampilkan()
+            3 -> {
+                print("ID yang dicari: ")
+                val hasil = service.cari(readln())
+                println(hasil ?: "Tugas tidak ditemukan")
+            }
+            4 -> {
+                print("ID tugas: ")
+                println(
+                    if (service.ubahStatus(readln())) "Status diubah"
+                    else "Tugas tidak ditemukan"
+                )
+            }
+            5 -> {
+                print("ID tugas yang dihapus: ")
+                println(
+                    if (service.hapus(readln())) "Tugas dihapus"
+                    else "Tugas tidak ditemukan"
+                )
+            }
+            6 -> {
+                Penyimpanan.simpan(file, daftar)
+                println("Data disimpan")
+            }
+            0 -> {
+                Penyimpanan.simpan(file, daftar)
+                println("Program selesai")
+            }
+            else -> println("Pilihan tidak tersedia")
+        }
+    } while (pilihan != 0)
 }
