@@ -1,4 +1,5 @@
 fun main() {
     val namaProyek = "Mini Project Mobile"
-    println("Nama Proyek: $namaProyek")
+    val versi = "1.0"
+    println("Proyek: $namaProyek (v$versi)")
 }
